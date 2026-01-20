@@ -191,3 +191,41 @@ class ChatTemplateHandler:
             Formatted prompt for generation.
         """
         return self.format_for_generation(row)
+
+
+# CLI-Style Logging with Colorama
+
+from colorama import Fore, Style, init
+
+# Initialize colorama for cross-platform support
+init(autoreset=True)
+
+
+def log_info(message: str) -> None:
+    """Print an info message with [*] prefix in cyan."""
+    print(f"{Fore.CYAN}[*]{Style.RESET_ALL} {message}")
+
+
+def log_success(message: str) -> None:
+    """Print a success message with [+] prefix in green."""
+    print(f"{Fore.GREEN}[+]{Style.RESET_ALL} {message}")
+
+
+def log_warning(message: str) -> None:
+    """Print a warning message with [!] prefix in yellow."""
+    print(f"{Fore.YELLOW}[!]{Style.RESET_ALL} {message}")
+
+
+def log_error(message: str) -> None:
+    """Print an error message with [-] prefix in red."""
+    print(f"{Fore.RED}[-]{Style.RESET_ALL} {message}")
+
+
+def log_step(step: int, message: str) -> None:
+    """Print a step message with [STEP N] prefix in blue."""
+    print(f"{Fore.BLUE}[STEP {step}]{Style.RESET_ALL} {message}")
+
+
+def log_debug(message: str) -> None:
+    """Print a debug message with [DEBUG] prefix in magenta."""
+    print(f"{Fore.MAGENTA}[DEBUG]{Style.RESET_ALL} {message}")

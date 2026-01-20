@@ -1,6 +1,7 @@
 from typing import Optional, Any
 from datasets import Dataset
 from Distool.distill.configs import StudentConfig, TrainingConfig, DatasetFormatConfig
+from Distool.distill.utils import log_info, log_success, log_debug
 
 
 class BaseTrainer:
@@ -47,14 +48,14 @@ class BaseTrainer:
         
         # 1. Check for User Defined Function
         if fmt_config.formatting_func is not None:
-            print("Formatting dataset using user-defined formatting_func...")
+            log_info("Formatting dataset using user-defined formatting_func...")
             def user_format(row):
                 return {"text": fmt_config.formatting_func(row)}
             return dataset.map(user_format)
 
         # 2. Check for simple concatenation (no template)
         if not fmt_config.apply_chat_template:
-            print("Formatting dataset with simple concatenation...")
+            log_info("Formatting dataset with simple concatenation...")
             def simple_format(row):
                 return {"text": f"{row[fmt_config.input_column]}\n{row[fmt_config.output_column]}"}
             return dataset.map(simple_format)
@@ -82,7 +83,7 @@ class BaseTrainer:
             
             return {"text": text}
         
-        print(f"Formatting dataset with chat_template from {self.student_config.model_name}...")
+        log_info(f"Formatting dataset with chat_template from {self.student_config.model_name}...")
         return dataset.map(apply_template)
 
     def _fallback_format(self, messages: list[dict], chat_format: Optional[str]) -> str:
@@ -123,13 +124,13 @@ class SFTTrainerWrapper(BaseTrainer):
     Wrapper for TRL's SFTTrainer to fine-tune the student model.
     """
     def train(self, dataset: Dataset) -> str:
-        print(f"Starting training for {self.student_config.model_name}")
-        print(f"Params: Epochs={self.training_config.num_epochs}, batch={self.training_config.batch_size}")
-        print(f"Dataset size: {len(dataset)}")
+        log_info(f"Starting training for {self.student_config.model_name}")
+        log_info(f"Params: Epochs={self.training_config.num_epochs}, batch={self.training_config.batch_size}")
+        log_info(f"Dataset size: {len(dataset)}")
         
         # Step 1: Format dataset
         formatted_dataset = self.format_dataset(dataset)
-        print(f"Dataset formatted. Sample: {formatted_dataset[0]['text'][:150]}...")
+        log_debug(f"Dataset formatted. Sample: {formatted_dataset[0]['text'][:150]}...")
         
         try:
             import torch
@@ -229,5 +230,5 @@ class SFTTrainerWrapper(BaseTrainer):
         trainer.train()
         trainer.save_model(self.training_config.output_dir)
         
-        print(f"Training complete. Model saved to {self.training_config.output_dir}")
+        log_success(f"Training complete. Model saved to {self.training_config.output_dir}")
         return self.training_config.output_dir

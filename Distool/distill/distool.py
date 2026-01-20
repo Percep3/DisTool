@@ -1,6 +1,7 @@
 from typing import Optional
 from datasets import Dataset
 
+from Distool.distill.utils import log_info, log_success, log_warning, log_step
 from Distool.distill.configs import (
     DistillationSetup,
     StudentConfig,
@@ -124,7 +125,7 @@ class DisTool:
                 f"Got '{self.student.model_id}' of type '{self.student.provider_type}'. "
                 f"Use a HuggingFace model ID or LocalModel instance."
             )
-        print(f"✓ Student model '{self.student.model_id}' validated for local SFT.")
+        log_success(f"Student model '{self.student.model_id}' validated for local SFT.")
 
     def _setup_chat_template(self) -> None:
         """
@@ -147,10 +148,10 @@ class DisTool:
         handler = ChatTemplateHandler(chat_config)
         
         if not handler.has_chat_template:
-            print(f"⚠ Warning: Model '{self.student.model_id}' has no chat_template. "
-                  f"Falling back to {chat_config.chat_format} format.")
+            log_warning(f"Model '{self.student.model_id}' has no chat_template. "
+                        f"Falling back to {chat_config.chat_format} format.")
         
-        print(f"✓ Applying chat template from '{self.student.model_id}'")
+        log_success(f"Applying chat template from '{self.student.model_id}'")
         
         # 1. Inject handler into Generator (Teacher) - uses __call__ for generation
         self.generator.config.prompt_template = handler
@@ -178,18 +179,18 @@ class DisTool:
             should_generate = True
             output_col = self._generator_config.output_column
             if self.setup.reuse_generated_dataset and output_col in self.dataset.column_names:
-                print("Skipping generation (output column found and reuse=True).")
+                log_info("Skipping generation (output column found and reuse=True).")
                 should_generate = False
             
             if should_generate:
-                print("Step 1: Generating synthetic data with Teacher model...")
+                log_step(1, "Generating synthetic data with Teacher model...")
                 training_dataset = self.generator.generate(
                     dataset=self.dataset,
                     params=self._generation_params
                 )
         
         # 2. Training Phase (Student)
-        print("Step 2: Fine-tuning Student model...")
+        log_step(2, "Fine-tuning Student model...")
         output_path = self.trainer.train(training_dataset)
         
         return output_path
