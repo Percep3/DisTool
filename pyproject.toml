@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distool"
+version = "0.1.0"
+description = "A tool for knowledge distillation from large language models to smaller ones"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name="Nakato"}
+]
+keywords = ["llm", "distillation", "knowledge-distillation", "transformers", "machine-learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/Percep3/Distool"
+"Bug Reports" = "https://github.com/Percep3/Distool/issues"
+Source = "https://github.com/Percep3/Distool"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+]
+
+[project.scripts]
+distool = "main:main"
+
+[tool.setuptools.packages.find]
+exclude = ["env", "env.*"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
