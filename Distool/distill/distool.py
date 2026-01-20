@@ -193,6 +193,3 @@ class DisTool:
         output_path = self.trainer.train(training_dataset)
         
         return output_path
-
-        return output_path
-

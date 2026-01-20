@@ -14,10 +14,7 @@ from typing import Any, Literal, Optional, Union
 
 from .backboneService import InferenceServer, normalize_provider_name
 
-
-# =============================================================================
 # Provider Detection
-# =============================================================================
 
 THIRD_PARTY_PROVIDERS: frozenset[str] = frozenset({
     "openai", "gemini", "anthropic", "claude", "deepseek",
@@ -59,9 +56,7 @@ def detect_provider_type(model_name: str) -> Literal["ollama", "third", "local"]
         return "local"
 
 
-# =============================================================================
 # Base Model Class
-# =============================================================================
 
 @dataclass
 class BaseModel(ABC):
@@ -95,9 +90,7 @@ class BaseModel(ABC):
         return False
 
 
-# =============================================================================
 # OllamaModel
-# =============================================================================
 
 @dataclass
 class OllamaModel(BaseModel):
@@ -141,9 +134,7 @@ class OllamaModel(BaseModel):
         )
 
 
-# =============================================================================
 # ThirdModel (OpenAI, Gemini, DeepSeek, etc.)
-# =============================================================================
 
 @dataclass
 class ThirdModel(BaseModel):
@@ -198,9 +189,7 @@ class ThirdModel(BaseModel):
         )
 
 
-# =============================================================================
 # LocalModel (HuggingFace Transformers)
-# =============================================================================
 
 @dataclass
 class LocalModel(BaseModel):
@@ -271,10 +260,7 @@ class LocalModel(BaseModel):
             target_modules=self.target_modules,
         )
 
-
-# =============================================================================
 # Model Factory (Auto-detection)
-# =============================================================================
 
 class Model:
     """
@@ -325,9 +311,6 @@ class Model:
             }
             return LocalModel(name=name, **local_kwargs)
 
-
-# =============================================================================
 # Type alias for convenience
-# =============================================================================
 
 ModelType = Union[str, BaseModel, OllamaModel, ThirdModel, LocalModel]

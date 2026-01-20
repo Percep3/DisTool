@@ -1,10 +1,3 @@
-"""
-Configuration classes for the Distool distillation framework.
-
-These dataclasses group related arguments into meaningful objects,
-reducing function signature complexity and improving code clarity.
-"""
-
 from dataclasses import dataclass, field
 from typing import Any, Callable, Literal, Optional, Union
 

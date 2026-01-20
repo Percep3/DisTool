@@ -1,13 +1,12 @@
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional
+
 """
 Shared utilities for the Distool distillation framework.
 
 Provides centralized logic for chat template handling, ensuring DRY
 principles across Generator (Teacher) and Trainer (Student) components.
 """
-
-from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
-
 
 @dataclass
 class ChatTemplateConfig:
