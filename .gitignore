@@ -1,0 +1,10 @@
+env/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
+dist/
+build/
+*.egg-info/
+.env
