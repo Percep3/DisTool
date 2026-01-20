@@ -197,3 +197,75 @@ class OllamaServerConfig(ServerConfig):
     """
     host: str = "http://localhost:11434"
     follow_redirects: bool = True
+
+# =============================================================================
+# SIMPLIFIED API - User-facing configuration
+# =============================================================================
+
+@dataclass
+class DistillationSetup:
+    """
+    Simplified, flat configuration for distillation with smart defaults.
+    
+    This is the recommended way to configure DisTool. All parameters have
+    sensible defaults optimized for common use cases.
+    
+    Note: Server configuration (host, api_key) is now handled by Model classes
+    (OllamaModel, ThirdModel, LocalModel). Training optimization (CPU/GPU) is
+    inferred from the student model's device setting.
+    
+    Example:
+        setup = DistillationSetup(output_dir="./my_model", num_epochs=5)
+    """
+    # === Column Mapping ===
+    prompt_column: str = "prompt"
+    output_column: str = "response"
+    system_prompt: Optional[str] = None
+    
+    # === Training ===
+    output_dir: str = "./distilled_model"
+    num_epochs: int = 3
+    batch_size: int = 4
+    learning_rate: float = 2e-4
+    max_seq_length: int = 2048
+    gradient_accumulation_steps: int = 1
+    gradient_checkpointing: bool = True
+    
+    # === Distillation Options ===
+    apply_chat_template: bool = True
+    reuse_generated_dataset: bool = False
+    mode: Literal["white", "black"] = "black"
+    
+    # === Generation Params ===
+    temperature: float = 0.7
+    top_p: float = 0.9
+    max_tokens: int = 512
+
+    def to_generator_config(self) -> GeneratorConfig:
+        """Convert to GeneratorConfig for internal use."""
+        return GeneratorConfig(
+            prompt_column=self.prompt_column,
+            output_column=self.output_column,
+            system_prompt=self.system_prompt,
+        )
+
+    def to_training_config(self, use_cpu: bool = False) -> TrainingConfig:
+        """Convert to TrainingConfig for internal use."""
+        return TrainingConfig(
+            output_dir=self.output_dir,
+            num_epochs=self.num_epochs,
+            batch_size=self.batch_size,
+            learning_rate=self.learning_rate,
+            gradient_accumulation_steps=self.gradient_accumulation_steps,
+            max_seq_length=self.max_seq_length,
+            use_cpu=use_cpu,
+            gradient_checkpointing=self.gradient_checkpointing,
+        )
+
+    def to_generation_params(self) -> GenerationParams:
+        """Convert to GenerationParams for internal use."""
+        return GenerationParams(
+            temperature=self.temperature,
+            top_p=self.top_p,
+            max_tokens=self.max_tokens,
+        )

@@ -2,7 +2,7 @@ from typing import Any, Optional, Union
 
 import datasets
 
-from Distool.llm.backend import BackLLM
+from Distool.llm.models import Model, ModelType
 from Distool.distill.configs import GeneratorConfig, GenerationParams
 
 
@@ -11,18 +11,29 @@ class Generator:
     Generator that uses a teacher LLM to produce responses for a dataset.
     
     Args:
-        model_name: Provider/model string (e.g. "ollama/llama3", "openai/gpt-4").
+        model: Teacher model - string, or OllamaModel/ThirdModel/LocalModel instance.
         config: GeneratorConfig with prompt column, output column, and template settings.
-        **kwargs_server: Additional arguments passed to the inference server.
+    
+    Example:
+        >>> from Distool.llm.models import OllamaModel
+        >>> model = OllamaModel("llama3:70b", host="http://localhost:11434")
+        >>> gen = Generator(model)
+        >>> gen.generate(dataset)
     """
 
     def __init__(
         self,
-        model_name: str,
+        model: ModelType,
         config: Optional[GeneratorConfig] = None,
-        **kwargs_server: Any,
     ):
-        self.llm_teacher = BackLLM(model_name=model_name, **kwargs_server)
+        # Convert string to Model instance if needed
+        if isinstance(model, str):
+            self._model = Model(model)
+        else:
+            self._model = model
+        
+        # Get the inference server from the model
+        self._server = self._model.get_server()
         self.config = config or GeneratorConfig()
 
     @property
@@ -92,7 +103,7 @@ class Generator:
 
         def _generate_row(row: dict) -> dict:
             prompt = self._build_prompt(row)
-            response = self.llm_teacher.generate_response(message=prompt, **kwargs_generation)
+            response = self._server.generate_response(prompt=prompt, **kwargs_generation)
             # Handle response object (e.g., Ollama returns Message object)
             if hasattr(response, "content"):
                 response_text = response.content
@@ -135,4 +146,3 @@ class Generator:
                 result[split_name] = dataset_dict[split_name]
 
         return result
-        
