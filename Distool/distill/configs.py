@@ -138,7 +138,9 @@ class TrainingConfig:
         learning_rate: Specific learning rate.
         gradient_accumulation_steps: Steps to accumulate gradients.
         max_seq_length: Maximum sequence length for packing/padding.
-        use_cpu: Force CPU training (slow).
+        use_cpu: Force CPU training (slow, high RAM usage).
+        gradient_checkpointing: Trade compute for memory by not storing activations.
+                                Recommended for CPU or low-VRAM GPU training.
     """
     output_dir: str = "./distilled_model"
     num_epochs: int = 3
@@ -147,6 +149,7 @@ class TrainingConfig:
     gradient_accumulation_steps: int = 1
     max_seq_length: int = 2048
     use_cpu: bool = False
+    gradient_checkpointing: bool = True
     dataset_format: DatasetFormatConfig = field(default_factory=DatasetFormatConfig)
 
 

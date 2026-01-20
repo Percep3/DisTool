@@ -1,13 +1,27 @@
 from Distool.distill import DisTool, DistillationConfig, GeneratorConfig, StudentConfig
 import datasets
 
+from Distool.distill.configs import TrainingConfig
+
 # 1. Setup Configs
 gen_config = GeneratorConfig(prompt_column="input", output_column="output")
-student_config = StudentConfig(model_name="google/gemma-3-1b-it", quantization=4)
+student_config = StudentConfig(model_name="google/gemma-3-1b-it")
+
+# CPU training requires aggressive memory optimization
+training_config = TrainingConfig(
+    use_cpu=True,
+    batch_size=1,                   # Reduce for CPU RAM limits
+    gradient_accumulation_steps=4,  # Simulate batch_size=4
+    max_seq_length=512,             # Lower context to reduce memory
+    gradient_checkpointing=True,    # Trade speed for memory
+    num_epochs=1,                   # 1 epoch for testing
+)
+    
 
 main_config = DistillationConfig(
     teacher_model="ollama/gpt-oss:20b",
     student_config=student_config,
+    training_config=training_config,
     generator_config=gen_config,
     mode="black"
 )
