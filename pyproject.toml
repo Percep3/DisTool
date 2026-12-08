@@ -28,9 +28,9 @@ classifiers = [
 dynamic = ["dependencies"]
 
 [project.urls]
-Homepage = "https://github.com/Percep3/Distool"
-"Bug Reports" = "https://github.com/Percep3/Distool/issues"
-Source = "https://github.com/Percep3/Distool"
+Homepage = "https://github.com/Percep3/DisTool"
+"Bug Reports" = "https://github.com/Percep3/DisTool/issues"
+Source = "https://github.com/Percep3/DisTool"
 
 [project.optional-dependencies]
 dev = [
@@ -40,8 +40,6 @@ dev = [
     "flake8>=6.0.0",
 ]
 
-[project.scripts]
-distool = "main:main"
 
 [tool.setuptools.packages.find]
 exclude = ["env", "env.*"]

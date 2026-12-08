@@ -14,7 +14,7 @@ setup(
     description="A tool for knowledge distillation from large language models to smaller ones",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/Percep3/Distool",
+    url="https://github.com/Percep3/DisTool",
     packages=find_packages(exclude=["env", "env.*"]),
     classifiers=[
         "Development Status :: 3 - Alpha",
@@ -38,14 +38,9 @@ setup(
             "flake8>=6.0.0",
         ],
     },
-    entry_points={
-        "console_scripts": [
-            "distool=main:main",
-        ],
-    },
     keywords="llm distillation knowledge-distillation transformers machine-learning",
     project_urls={
-        "Bug Reports": "https://github.com/Percep3/Distool/issues",
-        "Source": "https://github.com/Percep3/Distool",
+        "Bug Reports": "https://github.com/Percep3/DisTool/issues",
+        "Source": "https://github.com/Percep3/DisTool",
     },
 )

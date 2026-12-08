@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="https://img.shields.io/pypi/v/distool?color=blue" alt="PyPI version">
-  <img src="https://img.shields.io/pypi/pyversions/distool" alt="Python versions">
-  <img src="https://img.shields.io/github/license/Percep3/Distool" alt="License">
-  <img src="https://img.shields.io/github/stars/Percep3/Distool?style=social" alt="GitHub stars">
+  <img src="https://img.shields.io/github/license/Percep3/DisTool" alt="License">
+  <img src="https://img.shields.io/github/stars/Percep3/DisTool?style=social" alt="GitHub stars">
 </p>
 
 # DisTool
@@ -15,7 +13,7 @@
 
 - [Features](#-features)
 - [Installation](#-installation)
-  - [From PyPI](#from-pypi)
+  - [From GitHub](#from-github)
   - [From Source](#from-source)
   - [Development Installation](#development-installation)
 - [Quick Start](#-quick-start)
@@ -52,16 +50,19 @@
 
 ## Installation
 
-### From PyPI
+### From GitHub
+
+DisTool is not published on PyPI yet (`pip install distool` installs an unrelated package).
+Install it directly from GitHub:
 
 ```bash
-pip install distool
+pip install git+https://github.com/Percep3/DisTool.git
 ```
 
 ### From Source
 
 ```bash
-git clone https://github.com/Percep3/Distool.git
+git clone https://github.com/Percep3/DisTool.git
 cd Distool
 pip install -e .
 ```
@@ -69,7 +70,7 @@ pip install -e .
 ### Development Installation
 
 ```bash
-git clone https://github.com/Percep3/Distool.git
+git clone https://github.com/Percep3/DisTool.git
 cd Distool
 pip install -e ".[dev]"
 ```
@@ -396,7 +397,7 @@ We welcome contributions! Here's how you can help:
 
 1. **Fork the repository**
    ```bash
-   git clone https://github.com/Percep3/Distool.git
+   git clone https://github.com/Percep3/DisTool.git
    cd Distool
    ```
 
@@ -443,7 +444,7 @@ We welcome contributions! Here's how you can help:
 
 ### Reporting Issues
 
-- Use the [GitHub Issues](https://github.com/Percep3/Distool/issues) page
+- Use the [GitHub Issues](https://github.com/Percep3/DisTool/issues) page
 - Include a minimal reproducible example
 - Specify your Python version and dependencies
 
